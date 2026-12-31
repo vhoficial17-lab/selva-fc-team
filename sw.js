@@ -1,5 +1,5 @@
 /* Guarda o app no celular. Abre com o que tem e baixa a versão nova por trás, e a tela troca sozinha. Dados do time nunca passam por aqui. */
-const V = 'selva-9844b68573', ARQ = ['./', './manifest.webmanifest', './icone-192.png', './icone-512.png', './icone-180.png']
+const V = 'selva-03f4f02c34', ARQ = ['./', './manifest.webmanifest', './icone-192.png', './icone-512.png', './icone-180.png']
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(ARQ.map((a) => new Request(a, { cache: 'reload' })))).then(() => self.skipWaiting())) })
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((k) => k.startsWith('selva-') && k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())) })
 self.addEventListener('fetch', (e) => {
