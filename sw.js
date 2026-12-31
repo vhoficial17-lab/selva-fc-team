@@ -1,5 +1,5 @@
 /* Guarda o app no celular. Abre com o que tem e baixa a versão nova por trás, para a próxima vez. Dados do time nunca passam por aqui. */
-const V = 'selva-56757c1619', ARQ = ['./', './manifest.webmanifest', './icone-192.png', './icone-512.png', './icone-180.png']
+const V = 'selva-80c66f81a8', ARQ = ['./', './manifest.webmanifest', './icone-192.png', './icone-512.png', './icone-180.png']
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(ARQ)).then(() => self.skipWaiting())) })
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((l) => Promise.all(l.filter((k) => k.startsWith('selva-') && k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())) })
 self.addEventListener('fetch', (e) => {
